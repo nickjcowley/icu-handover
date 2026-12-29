@@ -238,6 +238,10 @@ body.room .mini-row{display:none!important}
 .col{display:grid;gap:0;align-content:start;min-width:0}
 .sec{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--pc) 22%,var(--line));min-width:0}
 .col > .sec:first-child{border-top:0}
+ul.abx{list-style:none;margin:0;padding:0}
+ul.abx li{padding:3px 0;overflow-wrap:anywhere}
+ul.abx li + li{border-top:1px solid var(--line)}
+.abx-fail{font-weight:700}
 .sec h3{margin:0 0 4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--pc)}
 .txt{white-space:pre-line;overflow-wrap:anywhere}
 .none{color:var(--muted);font-style:italic}
@@ -291,7 +295,7 @@ body.compact .full-only{display:none}
   <div class="bar-inner">
     <div class="brand">
       <img class="brand-img" src="data:image/webp;base64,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" width="26" height="26" alt="">
-      ICU Handover <span class="ver">v8 Dec 2026a</span>
+      ICU Handover <span class="ver">v29 Dec 2026a</span>
     </div>
     <span class="age" id="age" hidden></span>
     <div class="actions">
@@ -449,6 +453,18 @@ body.compact .full-only{display:none}
 const norm = s => String(s ?? '').replace(/\r\n?/g, '\n').replace(/\t/g, ' ');
 const trimLines = s => norm(s).split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/^\n+|\n+$/g, '');
 
+// The drug chart's antimicrobials (doses and infusions together) come first in the issues box, under this exact heading,
+// one drug per line: "Meropenem: infusion, running at 16.7 mL/hr (charted 14:00), day 3". Only the heading at the very
+// start counts, so "Antimicrobials: ..." typed into Key Issues stays in Key Issues. Older reports don't have it (abx = null).
+const ABX_RE = /^\s*Antimicrobials \(drug chart\):[ ]*\n?([\s\S]*?)(?=\n\s*(?:Trial|Key Issues|Jobs):|$(?![\s\S]))/i;
+function parseAbx(text){
+  const m = norm(text).match(ABX_RE); if (!m) return {abx: null, rest: text};
+  const abx = m[1].split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const i = l.indexOf(': '); const drug = i > 0 ? l.slice(0, i) : '', t = i > 0 ? l.slice(i + 2) : l;
+    return {drug, t: t.replace(/^infusion,\s*/i, ''), inf: /^infusion,/i.test(t)};
+  });
+  return {abx, rest: norm(text).slice(m[0].length)};
+}
 function classifyBoxes(attrs){
   const box = {who:'', story:'', history:'', issues:'', other:[]};
   for (const [name, val] of Object.entries(attrs)){
@@ -457,7 +473,7 @@ function classifyBoxes(attrs){
     if (/(^|\n)\s*Cons:/i.test(v) && !box.who) box.who = v;
     else if (/(^|\n)\s*(RFA|Working Dx|Timeline):/i.test(v) && !box.story) box.story = v;
     else if (/(^|\n)\s*(PMH|PSH|Allergies):/i.test(v) && !box.history) box.history = v;
-    else if (/(^|\n)\s*(Key Issues|Jobs|Trial):/i.test(v) && !box.issues) box.issues = v;
+    else if ((ABX_RE.test(v) || /(^|\n)\s*(Key Issues|Jobs|Trial):/i.test(v)) && !box.issues) box.issues = v;
     else if (v.trim()) box.other.push(v.trim());
   }
   return box;
@@ -529,13 +545,14 @@ function parsePatient(attrs){
   const who = parseWho(box.who, box.other);
   const st = sections(box.story, ['RFA', 'Working Dx', 'Timeline', 'Micro']);
   const hist = parseHistory(box.history);
-  const iss = sections(box.issues, ['Trial', 'Key Issues', 'Jobs']);
+  const {abx, rest} = parseAbx(box.issues);
+  const iss = sections(rest, ['Trial', 'Key Issues', 'Jobs']);
   let trial = (iss.Trial || '').replace(/\s*Arm Details:\s*$/i, '').replace(/\s*Arm Details:\s*/i, ' · ').trim();
   // anything the reader doesn't recognise is shown under "Other", never dropped
   const extra = [st._pre, iss._pre, hist.pre, ...box.other.filter(v => v !== who.name)].filter(t => t && t.trim()).map(trimLines);
   return {bed: attrs.bedLabel || '', ...who, rfa: st.RFA || '', dx: st['Working Dx'] || '',
     timeline: entries(st.Timeline || ''), micro: entries(st.Micro || ''), ...hist,
-    trial, issues: iss['Key Issues'] || '', jobs: iss.Jobs || '', extra};
+    trial, issues: iss['Key Issues'] || '', jobs: iss.Jobs || '', abx, extra};
 }
 function parseContacts(s){
   s = norm(s).trim(); if (!s) return {pairs: [], email: ''};
@@ -752,6 +769,11 @@ function tlHtml(list, show){
   return `<ol class="tl">${recent.map((e, i) => li(e, i, true)).join('')}</ol>` +
     (earlier.length ? `<details class="more"><summary>${earlier.length} earlier entr${earlier.length === 1 ? 'y' : 'ies'}</summary><ol class="tl">${earlier.map((e, i) => li(e, i, false)).join('')}</ol></details>` : '');
 }
+// doses and infusions in one list; nothing at all when the export has no antimicrobials section
+const abxHtml = p => !p.abx || !p.abx.length ? '' : p.abx.some(a => a.drug)
+  ? `<ul class="abx">${p.abx.map(a => `<li>${a.drug ? `<b>${esc(a.drug)}</b> ` : ''}${a.inf ? '<span class="al info">Infusion</span> ' : ''}<span class="t">${esc(a.t)}</span></li>`).join('')}</ul>`
+  : p.abx.map(a => `<div class="${/could not be read/i.test(a.t) ? 'abx-fail' : 'none'}">${esc(a.t)}</div>`).join('');
+const abxSec = p => { const h = abxHtml(p); return h && `<h3>Antimicrobials</h3>${h}`; };
 const SUP_LABEL = {A:'Airway / O₂', Mode:'Ventilation', C:'Circulation', B:'Breathing', R:'Renal', RRT:'Renal', Renal:'Renal', N:'Neuro', D:'Neuro', Feed:'Feed'};
 function alertsOf(p, f){
   return [
@@ -795,6 +817,7 @@ function cardHtml(p, i){
         <div class="sec"><h3>Support now</h3>
           ${p.support.length ? `<dl class="kv">${p.support.map(s => `<dt>${esc(SUP_LABEL[s.k] || s.k)}</dt><dd>${esc(s.v)}</dd>`).join('')}</dl>` : '<div class="none">Nothing recorded</div>'}
         </div>
+        ${abxSec(p) && `<div class="sec">${abxSec(p)}</div>`}
         <div class="sec full-only two"><div><h3>PMH</h3>${textOr(p.pmh)}</div><div><h3>PSH</h3>${textOr(p.psh)}</div></div>
         <div class="sec full-only"><h3>Timeline (newest first)</h3>${tlHtml(p.timeline, 10)}</div>
         <div class="sec full-only"><h3>Micro (newest first)</h3>${tlHtml(p.micro, 3)}</div>
@@ -1063,7 +1086,7 @@ function loadFile(f){
 }
 // ---------- layout check: the file's structure with all patient details masked ----------
 let lastText = '', checkNext = false;
-const KEEP = new Set('rfa working dx timeline micro pmh psh allergies has no known not yet confirmed mode feed key issues jobs trial arm details nhs adm cons for cpr full escalation support o2 xml version encoding utf report tablix collection contacts unit email bedlabel'.split(' '));
+const KEEP = new Set('rfa working dx timeline micro pmh psh allergies has no known not yet confirmed mode feed key issues jobs trial arm details nhs adm cons for cpr full escalation support o2 xml version encoding utf report tablix collection contacts unit email bedlabel antimicrobials drug chart infusion running charted last given ran prescribed prescription ended day'.split(' '));
 function mask(v){
   const lines = norm(v).split('\n');
   const out = lines.slice(0, 14).map(l => {
@@ -1101,7 +1124,7 @@ function layoutReport(text){
     out.push('', 'What the reader made of the first patient:');
     for (const k of ['bed', 'name', 'dobLine', 'hosp', 'nhs', 'adm', 'cons', 'rfa', 'dx', 'pmh', 'psh', 'allergies', 'trial', 'issues', 'jobs'])
       out.push('  ' + k + ': ' + JSON.stringify(mask(p[k] ?? '').replace(/\n/g, '⏎').slice(0, 80)));
-    out.push('  escalation: ' + JSON.stringify(p.escalation.map(mask)), '  support: ' + p.support.map(x => x.k).join(', '), '  timeline entries: ' + p.timeline.length + ', micro entries: ' + p.micro.length);
+    out.push('  escalation: ' + JSON.stringify(p.escalation.map(mask)), '  support: ' + p.support.map(x => x.k).join(', '), '  timeline entries: ' + p.timeline.length + ', micro entries: ' + p.micro.length + ', antimicrobials: ' + (p.abx ? p.abx.length : 'not in this export'));
   } catch (e) { out.push('', 'Reader error: ' + e.message); }
   return out.join('\n');
 }
@@ -1136,27 +1159,27 @@ const DEMO = [
    Textbox14:['TEST, Margaret','14/03/1951 00:00:00  75F','H0000001','NHS: 999 000 0101','Adm:','01/10/2026 03:40:00 (D4.6)','14/03/1951 00:00:00  75F','Cons: DR A EXAMPLE','Not for CPR',' Not for CPR',' For NIV, not for intubation'].join(N),
    Textbox20:['RFA: Type 2 respiratory failure','','Working Dx: Infective exacerbation of COPD, right lower lobe CAP','','Timeline: 01/10/26: Admitted from ED on NIV, pH 7.21, pCO2 9.8','02/10/26: Improving gases, NIV breaks for meals. TEP discussed with daughter: not for intubation','03/10/26: NIV overnight only, 2L NC by day','04/10/26: Mobilised with physio, eating well','','Micro: 01/10/26: Co-amoxiclav and clarithromycin started','03/10/26: Sputum: H. influenzae, sensitive to co-amoxiclav. Clarithromycin stopped'].join(N),
    Textbox18:['PMH:','COPD (FEV1 38%), home O2 2L','HTN','T2DM (diet controlled)','PSH:','Right THR 2018','','Allergies: Has allergies - Penicillin? (rash as child, tolerated co-amoxiclav)','','A: Nasal cannula (28 % O2)','Mode NIV ST overnight only',''].join(N),
-   Textbox10:['Key Issues:','COPD exacerbation, NIV dependent overnight. Not for intubation (TEP in notes). Clarify penicillin allergy history','Jobs:','Repeat VBG 18:00 off NIV. Respiratory team review re: home NIV assessment. Step down if stable off NIV tonight'].join(N)},
+   Textbox10:['Antimicrobials (drug chart):','Co-amoxiclav: 1.2 g Every 8 hours, last given 14:00, day 5','Key Issues:','COPD exacerbation, NIV dependent overnight. Not for intubation (TEP in notes). Clarify penicillin allergy history','Jobs:','Repeat VBG 18:00 off NIV. Respiratory team review re: home NIV assessment. Step down if stable off NIV tonight'].join(N)},
   {bedLabel:'BED 2',
    Textbox14:['SAMPLE, John','22/08/1963 00:00:00  63M','H0000002','NHS: 999 000 0202','Adm:','28/09/2026 22:15:00 (D7.8)','22/08/1963 00:00:00  63M','Cons: DR B SPECIMEN',' Full escalation'].join(N),
    Textbox20:['RFA: Septic shock, faecal peritonitis','','Working Dx: Perforated sigmoid diverticulitis, post Hartmann\'s procedure','','Timeline: 28/09/26: Emergency laparotomy, Hartmann\'s. Returned ventilated on noradrenaline','29/09/26: Vasopressin added. AKI stage 3, oliguric','29/09/26: CVVHDF started via R femoral vascath','30/09/26: Noradrenaline weaning, lactate 1.4','01/10/26: Stoma dusky at edges: reviewed by surgeons, for observation','02/10/26: SAT failed, agitated. Propofol restarted','03/10/26: Sedation hold, obeying commands. CPAP/PS trial','04/10/26: Off vasopressin. Filter clotted x2, citrate anticoagulation started','05/10/26: NG feed at target rate'].join(N),
    Textbox18:['PMH:','Diverticular disease','Hypercholesterolaemia','Ex smoker 30 pack years','PSH:','Laparoscopic cholecystectomy 2015','','A: Endotracheal tube subglottic suction (40 % O2)','Mode CPAP /PS /ATC','C: Noradrenaline (0.08 mcg/kg/min)','R: CVVHDF, citrate, 25 ml/kg/hr, neutral balance','Feed: Peptamen (65 ml/hr) '].join(N),
-   Textbox10:['Key Issues:','Septic shock improving, still on low-dose noradrenaline. AKI on CVVHDF, no urine output. Stoma viability being watched by surgical team','Jobs:','Chase peritoneal fluid sensitivities. Surgical review of stoma this evening. SBT tomorrow if FiO2 below 40%. Check citrate ratio (post-filter Ca) at 22:00'].join(N)},
+   Textbox10:['Antimicrobials (drug chart):','Fluconazole: 400 mg Once a day, last given 10:00, day 4','Piperacillin / Tazobactam: infusion, running at 20.8 mL/hr (charted 17:00), day 8','Key Issues:','Septic shock improving, still on low-dose noradrenaline. AKI on CVVHDF, no urine output. Stoma viability being watched by surgical team','Jobs:','Chase peritoneal fluid sensitivities. Surgical review of stoma this evening. SBT tomorrow if FiO2 below 40%. Check citrate ratio (post-filter Ca) at 22:00'].join(N)},
   {bedLabel:'BED 3',
    Textbox14:['DEMO, Priya','03/11/2002 00:00:00  23F','H0000003','NHS: 999 000 0303','Adm:','04/10/2026 19:05:00 (D0.9)','03/11/2002 00:00:00  23F','Cons: DR C PLACEHOLDER',' Full escalation, for CPR'].join(N),
    Textbox20:['RFA: Diabetic ketoacidosis','','Working Dx: Severe DKA (pH 6.95, ketones 6.8), precipitant likely missed insulin doses','','Timeline: 04/10/26: Admitted from ED. FRIII and fluids per DKA protocol. K+ 3.2, replaced','05/10/26 06:00: Ketones 0.4, pH 7.34. Eating and drinking','05/10/26: Back on basal-bolus insulin, FRIII off at 12:00','','Micro: Nil'].join(N),
    Textbox18:['PMH:','T1DM since age 9, on MDI insulin','Anxiety','PSH:','Nil','','Allergies: No Known Allergies','','A: Self ventilating (21 % O2)',''].join(N),
-   Textbox10:['Key Issues:','DKA resolved. Wardable','Jobs:','Diabetes specialist nurse review before step-down. Ward bed requested on bed management system'].join(N)},
+   Textbox10:['Antimicrobials (drug chart):','None prescribed or given in the last 24 hours','Key Issues:','DKA resolved. Wardable','Jobs:','Diabetes specialist nurse review before step-down. Ward bed requested on bed management system'].join(N)},
   {bedLabel:'BED 4',
    Textbox14:['PLACEHOLDER, Tom','09/06/1988 00:00:00  38M','H0000004','NHS: 999 000 0404','Adm:','02/10/2026 23:50:00 (D2.7)','09/06/1988 00:00:00  38M','Cons: DR B SPECIMEN',' Full escalation'].join(N),
    Textbox20:['RFA: Traumatic brain injury, GCS 6 at scene','','Working Dx: Diffuse axonal injury, small right frontal contusion, no surgical lesion','','Timeline: 02/10/26: Cyclist vs car. Intubated at scene. CT: DAI, R frontal contusion. Neurosurgery: not for intervention, ICP bolt inserted','03/10/26: ICP 18-22, hypertonic saline x2, CPP 65','04/10/26: ICP settled below 20. Repeat CT stable','05/10/26: Seizure-like activity on sedation hold, levetiracetam started, EEG requested','','Micro: Nil'].join(N),
    Textbox18:['PMH:','Nil','PSH:','ORIF left wrist 2012','','Allergies: No Known Allergies','','A: Endotracheal tube subglottic suction (35 % O2)','Mode VC-SIMV /PS','C: Noradrenaline (0.05 mcg/kg/min) for CPP','Feed: Nutrison Protein Plus (45 ml/hr) '].join(N),
-   Textbox10:['Trial: GenOMICC Arm Details: Sample taken','Key Issues:','TBI with ICP monitoring. CPP target above 60. Na target 145-155','Jobs:','EEG tomorrow morning. Na 6-hourly. Discuss with neurosurgery re: removing bolt. Family meeting Wed 14:00'].join(N)},
+   Textbox10:['Antimicrobials (drug chart):','None prescribed or given in the last 24 hours','Trial: GenOMICC Arm Details: Sample taken','Key Issues:','TBI with ICP monitoring. CPP target above 60. Na target 145-155','Jobs:','EEG tomorrow morning. Na 6-hourly. Discuss with neurosurgery re: removing bolt. Family meeting Wed 14:00'].join(N)},
   {bedLabel:'BED 6',
    Textbox14:['FICTION, Eileen','30/01/1940 00:00:00  86F','H0000006','NHS: 999 000 0606','Adm:','03/10/2026 16:30:00 (D2.0)','30/01/1940 00:00:00  86F','Cons: DR A EXAMPLE','Not for CPR',' Not for intubation or RRT, ward-based ceiling after this admission'].join(N),
    Textbox20:['RFA: Post-operative monitoring after emergency laparotomy','','Working Dx: Small bowel obstruction from adhesions, adhesiolysis, no resection','','Timeline: 03/10/26: Laparotomy, adhesiolysis. Extubated in theatre','04/10/26: Delirious overnight. Haloperidol 0.5 mg x1','05/10/26: Settled. NG out, sips','','Micro: 03/10/26: Prophylactic cefuroxime and metronidazole, 24 h only'].join(N),
    Textbox18:['PMH:','Atrial fibrillation (apixaban, held)','CKD 3b','Mild cognitive impairment','PSH:','Two previous laparotomies (1975, 1992)','','Allergies: Has allergies - Morphine (hallucinations); Trimethoprim (rash)','','A: Nasal cannula (24 % O2)',''].join(N),
-   Textbox10:['Key Issues:','Post-op delirium, improving. Apixaban held since surgery','Jobs:','Surgical team to decide when apixaban restarts. Step down to surgical ward tomorrow'].join(N)}
+   Textbox10:['Antimicrobials (drug chart):','None prescribed or given in the last 24 hours','Key Issues:','Post-op delirium, improving. Apixaban held since surgery','Jobs:','Surgical team to decide when apixaban restarts. Step down to surgical ward tomorrow'].join(N)}
 ];
 const DEMO_CONTACTS = '1st 600 2nd 601 3rd 602 Outreach 650 Pharmacy 61234 Blood Bank 61500 Biochem 61600 Haematology 61700 Unit email: icu.example@nhs.net';
 function demoXml(unit, outlier = ''){
@@ -1368,7 +1391,8 @@ function hoHtml(i){
   if (hoTab === 'now') pane = `
       <section><h3>Key issues</h3>${textOr(p.issues)}</section>
       <section class="ho-jobs"><h3>Jobs</h3>${textOr(p.jobs, 'No jobs listed')}</section>
-      <section><h3>Support now</h3>${p.support.length ? `<dl class="kv">${p.support.map(s => `<dt>${esc(SUP_LABEL[s.k] || s.k)}</dt><dd>${esc(s.v)}</dd>`).join('')}</dl>` : '<div class="none">Nothing recorded</div>'}</section>`;
+      <section><h3>Support now</h3>${p.support.length ? `<dl class="kv">${p.support.map(s => `<dt>${esc(SUP_LABEL[s.k] || s.k)}</dt><dd>${esc(s.v)}</dd>`).join('')}</dl>` : '<div class="none">Nothing recorded</div>'}</section>
+      ${abxSec(p) && `<section>${abxSec(p)}</section>`}`;
   else if (hoTab === 'history') pane = `
       <section><dl class="kv"><dt>Working Dx</dt><dd>${esc(p.dx) || '—'}</dd><dt>Admitted with</dt><dd>${esc(p.rfa) || '—'}</dd></dl></section>
       <section><h3>PMH</h3>${textOr(p.pmh)}</section>
@@ -1376,7 +1400,7 @@ function hoHtml(i){
       ${p.extra && p.extra.length ? `<section><h3>Other</h3>${p.extra.map(t => `<div class="txt">${esc(t)}</div>`).join('')}</section>` : ''}
       <section class="sub">${[dobText(p.dobLine), esc(p.hosp.replace(/^#\s*/, '')), p.nhs ? 'NHS ' + esc(p.nhs) : ''].filter(Boolean).join(' · ')}${p.adm ? '<br>Admitted ' + esc(p.adm.replace(LOS_RE, '').replace(/(\d{1,2}:\d{2}):\d{2}/, '$1').trim()) : ''}${p.cons ? ' · Cons ' + esc(p.cons) : ''}</section>`;
   else if (hoTab === 'timeline') pane = `<section><h3>Timeline (newest first)</h3>${tlHtml(p.timeline, 10)}</section>`;
-  else pane = `<section><h3>Micro (newest first)</h3>${tlHtml(p.micro, 10)}</section>`;
+  else pane = `${abxSec(p) && `<section>${abxSec(p)}</section>`}<section><h3>Micro (newest first)</h3>${tlHtml(p.micro, 10)}</section>`;
 
   return `<article class="ho c${i % 6}" data-i="${i}">
     <header class="ho-head">
