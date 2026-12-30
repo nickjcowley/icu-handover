@@ -578,7 +578,7 @@ function flags(p){
   // older reports only print an allergies line when there is something to say, so no line = nothing to show
   const alg = a == null || !a.trim() ? null
     : /^not recorded/i.test(a) ? {c:'warn', t:'Allergies not recorded'}
-    : /^no known/i.test(a) ? {c: /not yet confirmed/i.test(a) ? 'warn' : 'ok', t: 'NKDA' + (/not yet confirmed/i.test(a) ? ' (not yet confirmed)' : '')}
+    : /^(no known|nkd?a\b)/i.test(a) ? (/not (yet )?confirmed|unconfirmed/i.test(a) ? {c:'warn', t:'NKDA (not yet confirmed)'} : {c:'ok', t:'NKDA'})
     : {c:'crit', t:'Allergy: ' + a.replace(/^has allergies\s*-\s*/i, '')};
   const air = p.support.find(s => s.k === 'A');
   const fio2 = air && (air.v.match(/\((\d{2,3})\s*%\s*O2\)/i) || [])[1];
