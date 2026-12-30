@@ -578,7 +578,9 @@ function flags(p){
   // older reports only print an allergies line when there is something to say, so no line = nothing to show
   const alg = a == null || !a.trim() ? null
     : /^not recorded/i.test(a) ? {c:'warn', t:'Allergies not recorded'}
-    : /^(no known|nkd?a\b)/i.test(a) ? (/not (yet )?confirmed|unconfirmed/i.test(a) ? {c:'warn', t:'NKDA (not yet confirmed)'} : {c:'ok', t:'NKDA'})
+    // plain NKDA means confirmed; anything after it that isn't about confirmation ("except latex") is shown as an allergy
+    : /^(confirmed[\s:-]+)?(no known (drug )?allerg(y|ies)|nkd?a)[\s:,([-]*(conf(irmed)?)?[\s).\]]*$/i.test(a) && /conf/i.test(a) ? {c:'ok', t:'NKDA'}
+    : /^(unconfirmed[\s:-]+)?(no known (drug )?allerg(y|ies)|nkd?a)[\s:,([-]*(unconf(irmed)?|not (yet )?confirmed)?[\s).\]]*$/i.test(a) ? {c:'warn', t:'NKDA (unconf)'}
     : {c:'crit', t:'Allergy: ' + a.replace(/^has allergies\s*-\s*/i, '')};
   const air = p.support.find(s => s.k === 'A');
   const fio2 = air && (air.v.match(/\((\d{2,3})\s*%\s*O2\)/i) || [])[1];
@@ -1171,7 +1173,7 @@ const DEMO = [
   {bedLabel:'BED 3',
    Textbox14:['DEMO, Priya','03/11/2002 00:00:00  23F','H0000003','NHS: 999 000 0303','Adm:','04/10/2026 19:05:00 (D0.9)','03/11/2002 00:00:00  23F','Cons: DR C PLACEHOLDER',' Full escalation, for CPR'].join(N),
    Textbox20:['RFA: Diabetic ketoacidosis','','Working Dx: Severe DKA (pH 6.95, ketones 6.8), precipitant likely missed insulin doses','','Timeline: 04/10/26: Admitted from ED. FRIII and fluids per DKA protocol. K+ 3.2, replaced','05/10/26 06:00: Ketones 0.4, pH 7.34. Eating and drinking','05/10/26: Back on basal-bolus insulin, FRIII off at 12:00','','Micro: Nil'].join(N),
-   Textbox18:['PMH:','T1DM since age 9, on MDI insulin','Anxiety','PSH:','Nil','','Allergies: No Known Allergies','','A: Self ventilating (21 % O2)',''].join(N),
+   Textbox18:['PMH:','T1DM since age 9, on MDI insulin','Anxiety','PSH:','Nil','','Allergies: No Known Allergies (confirmed)','','A: Self ventilating (21 % O2)',''].join(N),
    Textbox10:['Current antimicrobials:','None','Key Issues:','DKA resolved. Wardable','Jobs:','Diabetes specialist nurse review before step-down. Ward bed requested on bed management system'].join(N)},
   {bedLabel:'BED 4',
    Textbox14:['PLACEHOLDER, Tom','09/06/1988 00:00:00  38M','H0000004','NHS: 999 000 0404','Adm:','02/10/2026 23:50:00 (D2.7)','09/06/1988 00:00:00  38M','Cons: DR B SPECIMEN',' Full escalation'].join(N),
