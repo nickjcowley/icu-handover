@@ -586,7 +586,7 @@ function flags(p){
   const fio2 = air && (air.v.match(/\((\d{2,3})\s*%\s*O2\)/i) || [])[1];
   const circ = p.support.find(s => s.k === 'C');
   const pressors = circ && /noradrenaline|norepinephrine|vasopressin|adrenaline|epinephrine|dobutamine|metaraminol|phenylephrine|milrinone|terlipressin/i.test(circ.v);
-  const vent = air && /endotracheal|ETT|tracheostomy/i.test(air.v) && p.support.some(s => s.k === 'Mode');
+  const vent = air && /endo[\s-]?tracheal|\bETT\b|\btrache/i.test(air.v) && p.support.some(s => s.k === 'Mode'); // ICCA's list has "Oral endo-tracheal tube" and "Trachesostomy ..."
   const rrt = p.support.some(s => /^(R|RRT|Renal)$/.test(s.k)) || false;
   return {dnr, ceiling, full, alg, fio2: fio2 ? +fio2 : null, pressors: !!pressors, vent: !!vent, rrt};
 }
