@@ -574,8 +574,9 @@ function flags(p){
   const ceiling = /not for (any )?(organ|intubation|ventilation|niv|rrt|escalation|icu|itu)|ceiling|ward.based/i.test(esc);
   const full = !dnr && !ceiling && /full|for cpr|for intubation/i.test(esc);
   const a = p.allergies;
-  // the report only prints an allergies line when there is something to say, so no line = nothing to show
+  // older reports only print an allergies line when there is something to say, so no line = nothing to show
   const alg = a == null || !a.trim() ? null
+    : /^not recorded/i.test(a) ? {c:'warn', t:'Allergies not recorded'}
     : /^no known/i.test(a) ? {c: /not yet confirmed/i.test(a) ? 'warn' : 'ok', t: 'NKDA' + (/not yet confirmed/i.test(a) ? ' (not yet confirmed)' : '')}
     : {c:'crit', t:'Allergy: ' + a.replace(/^has allergies\s*-\s*/i, '')};
   const air = p.support.find(s => s.k === 'A');
